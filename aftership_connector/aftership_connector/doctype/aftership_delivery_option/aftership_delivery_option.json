@@ -1,0 +1,139 @@
+{
+ "actions": [],
+ "creation": "2026-07-09 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "title",
+  "description",
+  "pricing_section",
+  "charge_amount",
+  "free_above",
+  "shipping_rule",
+  "column_break_pricing",
+  "markup_percent",
+  "handling_fee",
+  "carrier_section",
+  "slug",
+  "shipper_account_id",
+  "column_break_carrier",
+  "service_type"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "columns": 1,
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "columns": 2,
+   "description": "Customer-facing name shown at checkout, e.g. Express Delivery.",
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "description": "Shown under the title at checkout, e.g. Delivered in 1-2 business days.",
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "label": "Description"
+  },
+  {
+   "fieldname": "pricing_section",
+   "fieldtype": "Section Break",
+   "label": "Pricing"
+  },
+  {
+   "columns": 1,
+   "description": "Charged when live rates are unavailable and no Backup Shipping Rule is set.",
+   "fieldname": "charge_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Backup Charge"
+  },
+  {
+   "columns": 1,
+   "description": "Cart total above which this option becomes free. Leave 0 to always charge. Ignored when a Backup Shipping Rule is set.",
+   "fieldname": "free_above",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Free Above"
+  },
+  {
+   "description": "Optional. When live rates are unavailable, price the backup by this Shipping Rule's tiers (value/weight) instead of the flat Backup Charge. The rule owns its own free tiers, so Free Above is ignored when set.",
+   "fieldname": "shipping_rule",
+   "fieldtype": "Link",
+   "label": "Backup Shipping Rule",
+   "options": "Shipping Rule"
+  },
+  {
+   "fieldname": "column_break_pricing",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "description": "Added on top of the live carrier rate.",
+   "fieldname": "markup_percent",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Markup %"
+  },
+  {
+   "description": "Flat amount added after the markup.",
+   "fieldname": "handling_fee",
+   "fieldtype": "Currency",
+   "label": "Handling Fee"
+  },
+  {
+   "fieldname": "carrier_section",
+   "fieldtype": "Section Break",
+   "label": "AfterShip Carrier Mapping"
+  },
+  {
+   "columns": 1,
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Carrier Slug",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shipper_account_id",
+   "fieldtype": "Data",
+   "label": "Shipper Account ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_carrier",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 2,
+   "fieldname": "service_type",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Service Type",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-07-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AfterShip Connector",
+ "name": "AfterShip Delivery Option",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

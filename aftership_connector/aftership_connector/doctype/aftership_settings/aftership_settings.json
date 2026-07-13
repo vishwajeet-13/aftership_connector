@@ -1,0 +1,179 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-07-04 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "credentials_section",
+  "api_key",
+  "test_mode",
+  "webhook_secret",
+  "column_break_credentials",
+  "tracking_api_version",
+  "hosts_section",
+  "shipping_test_host",
+  "shipping_production_host",
+  "column_break_hosts",
+  "tracking_host",
+  "defaults_section",
+  "default_shipper_account_id",
+  "default_slug",
+  "default_service_type",
+  "column_break_defaults",
+  "default_parcel_template",
+  "default_pickup_address",
+  "rates_timeout_seconds",
+  "auto_select_cheapest_rate",
+  "delivery_options_section",
+  "delivery_options"
+ ],
+ "fields": [
+  {
+   "fieldname": "credentials_section",
+   "fieldtype": "Section Break",
+   "label": "Credentials"
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API Key"
+  },
+  {
+   "default": "1",
+   "fieldname": "test_mode",
+   "fieldtype": "Check",
+   "label": "Test Mode"
+  },
+  {
+   "description": "AfterShip webhook signing secret. Used to verify the aftership-hmac-sha256 header on inbound tracking webhooks.",
+   "fieldname": "webhook_secret",
+   "fieldtype": "Password",
+   "label": "Webhook Secret"
+  },
+  {
+   "fieldname": "column_break_credentials",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "2025-07",
+   "fieldname": "tracking_api_version",
+   "fieldtype": "Data",
+   "label": "Tracking API Version"
+  },
+  {
+   "fieldname": "hosts_section",
+   "fieldtype": "Section Break",
+   "label": "Hosts"
+  },
+  {
+   "default": "https://sandbox-api.aftership.com/postmen/v3",
+   "fieldname": "shipping_test_host",
+   "fieldtype": "Data",
+   "label": "Shipping Test Host"
+  },
+  {
+   "default": "https://api.aftership.com/postmen/v3",
+   "fieldname": "shipping_production_host",
+   "fieldtype": "Data",
+   "label": "Shipping Production Host"
+  },
+  {
+   "fieldname": "column_break_hosts",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "https://api.aftership.com/tracking",
+   "fieldname": "tracking_host",
+   "fieldtype": "Data",
+   "label": "Tracking Host"
+  },
+  {
+   "fieldname": "defaults_section",
+   "fieldtype": "Section Break",
+   "label": "Defaults"
+  },
+  {
+   "fieldname": "default_shipper_account_id",
+   "fieldtype": "Data",
+   "label": "Default Shipper Account ID"
+  },
+  {
+   "default": "fedex",
+   "fieldname": "default_slug",
+   "fieldtype": "Data",
+   "label": "Default Slug"
+  },
+  {
+   "fieldname": "default_service_type",
+   "fieldtype": "Data",
+   "label": "Default Service Type",
+   "default": "fedex_express_saver"
+  },
+  {
+   "fieldname": "column_break_defaults",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_parcel_template",
+   "fieldtype": "Link",
+   "label": "Default Parcel Template",
+   "options": "Shipment Parcel Template"
+  },
+  {
+   "description": "Ship-from address used when quoting live rates at checkout.",
+   "fieldname": "default_pickup_address",
+   "fieldtype": "Link",
+   "label": "Default Pickup Address",
+   "options": "Address"
+  },
+  {
+   "default": "10",
+   "description": "How long to wait for live carrier rates before falling back to backup charges.",
+   "fieldname": "rates_timeout_seconds",
+   "fieldtype": "Int",
+   "label": "Rates Timeout (Seconds)"
+  },
+  {
+   "default": "0",
+   "description": "On submit, rate-shop across all connected carriers and buy the cheapest label — unless a rate was already selected.",
+   "fieldname": "auto_select_cheapest_rate",
+   "fieldtype": "Check",
+   "label": "Auto Select Cheapest Rate"
+  },
+  {
+   "fieldname": "delivery_options_section",
+   "fieldtype": "Section Break",
+   "label": "Customer Delivery Options"
+  },
+  {
+   "description": "Delivery choices shown to customers at checkout. Each maps a customer-facing name and price to an AfterShip carrier service.",
+   "fieldname": "delivery_options",
+   "fieldtype": "Table",
+   "label": "Delivery Options",
+   "options": "AfterShip Delivery Option"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-07-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AfterShip Connector",
+ "name": "AfterShip Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
