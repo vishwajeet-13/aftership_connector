@@ -429,7 +429,15 @@ def before_submit(doc, method=None):
 	if not doc.awb_number:
 		buy_label(doc, payload)
 	if not doc.custom_aftership_tracking_id:
-		create_tracking(doc)
+		try:
+			create_tracking(doc)
+		except Exception:
+			frappe.log_error(title="AfterShip tracking creation failed")
+			frappe.msgprint(
+				_("Label bought, but tracking creation failed (see Error Log). Continuing without tracking."),
+				indicator="orange",
+				alert=True,
+			)
 
 
 def buy_label(doc, payload):
